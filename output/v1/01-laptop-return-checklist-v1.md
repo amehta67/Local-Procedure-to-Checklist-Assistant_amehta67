@@ -1,15 +1,21 @@
-> NOTE: Illustrative first run, hand-built with known defects. NOT a measured result. See validation.md section 2 for the independent rerun.
+# Checklist: Employee Laptop Return
 
-# v1 Output: Laptop Return (first run, prompt v1)
+**Roles:** Employee, Manager, IT Service Desk Technician, Asset Manager
+
+**Prerequisites:**
+- [ ] Work files copied to the shared drive
+- [ ] Asset tag known
 
 | Owner | Action | Evidence | Status |
 |---|---|---|---|
-| Employee | Back up laptop data to the server | Backup confirmation | Not started |
-| Employee | Submit Device Return ticket with asset tag | Ticket | Not started |
-| IT Manager | Approve ticket | Approval | Not started |
-| Employee | Bring laptop and charger to Service Desk | - | Not started |
-| Technician | Run secure-wipe tool within 24 hours | Wipe certificate | Not started |
-| Technician | Compare serial number with asset record | - | Not started |
-| Technician | Inspect for damage, photograph if damaged | Photos | Not started |
-| Technician | Set asset status to "In Stock" | Asset record | Not started |
-| Technician | Close ticket | Closed ticket | Not started |
+| Employee | Submit "Device Return" ticket with asset tag | Ticket | [ ] |
+| Manager | Approve ticket within 2 business days. Do not release device until approved | Approved ticket | [ ] |
+| Employee | Bring laptop and charger to IT Service Desk. Do not erase or reset it yourself | Device handed over | [ ] |
+| Technician | Compare serial number with asset record. No match -> STOP, notify Asset Manager, leave ticket open | Serial match | [ ] |
+| Technician | Inspect for damage. If damaged, photograph and attach to ticket | Photos (if damaged) | [ ] |
+| Technician | Run approved secure-wipe tool (only after serial match confirmed) | Wipe run | [ ] |
+| Technician | Save wipe certificate to ticket | Wipe certificate | [ ] |
+| Technician | Set asset status to "In Stock" | Updated asset record | [ ] |
+| Technician | Close ticket and give Employee a return receipt | Return receipt | [ ] |
+
+**Completion evidence:** Approved ticket, wipe certificate, updated asset record, return receipt.

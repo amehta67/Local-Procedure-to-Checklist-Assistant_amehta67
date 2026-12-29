@@ -1,109 +1,108 @@
-# validation.md
+﻿# validation.md
 
-Status: Signed off by Aanchal Mehta, 12/29/2026 11:34 AM. Re-confirmed by Aanchal Mehta (date 12/29/2026, time 11:34 AM as given) after the independent rerun in section 2. The Claude Opus 5.5 rerun in section 2b was added afterwards.
+Status: Signed off by Aanchal Mehta, 12/29/2026 11:34 AM, and re-confirmed after the first independent rerun. Sections 1-6 were rebuilt afterwards, on 12/29/2026, from genuine prompt runs (see section 1). Please re-read sections 2 and 5 before final submission.
 
-## 1. How this was validated
-Two stages:
-1. **Stage 1 - illustrative first run.** The assistant that wrote this project produced a first-pass v1 checklist for samples 01-03 ([output/v1/](output/v1)) and the refined v2 checklists ([output/final/](output/final)). The v1 files were written while the assistant already knew the sources and the refined rules, so they exaggerate what a first run produces. **Their defect counts are NOT a measurement.** They are kept only as an example of what a weak first run can look like.
-2. **Stage 2 - independent rerun (the measurement).** Two separate AI agents, each in a fresh context that could not see the earlier outputs, ran the prompts literally on all four sources: [v1](prompts/prompt-v1-initial.md) and [v2](prompts/prompt-v2-refined.md). Results: [output/rerun/v1/](output/rerun/v1) and [output/rerun/v2/](output/rerun/v2). The assistant then compared each result with its source line by line, using the checks in the [compare prompt](prompts/prompt-compare-validate.md). A person should still spot-check this comparison.
-
-Sources: samples 01-03 plus [04-laptop-return-ambiguity-test.md](sample-input/04-laptop-return-ambiguity-test.md), a copy of 01 with three vague phrases ("promptly", "significant", "soon after") and one step with no owner (4.8).
-Data: synthetic only. Limitation: stage 2 used the session's default subagent model; stage 2b repeated it with Claude Opus 5.5 (section 2b). Both were run from the same assistant tool; an assistant from another vendor was not tried.
-
-## 2. Independent rerun results (measured)
-
-| Check (4 sources) | Prompt v1 | Prompt v2 |
+## 1. Method
+| Output | How it was produced | Location |
 |---|---|---|
-| Missing steps, branches, warnings, prerequisites | 0 | 0 |
+| First output | Prompt v1 run literally by a fresh AI agent that could see only the prompt and the three sources | [output/v1/](output/v1) |
+| Final output, raw | Prompt v2 run literally by a separate fresh agent, same sources | [output/final/prompt-v2-raw/](output/final/prompt-v2-raw) |
+| Final output, reviewed | The raw v2 output plus human review edits, listed in section F of each checklist | [output/final/](output/final) |
+| Robustness reruns | Both prompts on four sources, two more times: default model and Claude Opus 5.5 | [output/rerun/](output/rerun), [output/rerun-opus/](output/rerun-opus) |
+
+Checking: each output was compared with its source line by line using the checks in the [compare prompt](prompts/prompt-compare-validate.md). A script also checked that every number, deadline and threshold in each source appears unchanged in the checklist. The assistant did this comparison, so a person should spot-check it.
+Data: synthetic only. All runs used AI agents launched from the same assistant tool. An assistant from another vendor was not tried.
+
+## 2. First output vs final output (measured, samples 01-03)
+
+| Check | First output (prompt v1) | Final output (prompt v2) |
+|---|---|---|
+| Source steps, decision branches, prerequisites present | All except 2 items (see 4.1, 4.2) | All |
 | Incorrect ordering | 0 | 0 |
-| Source warnings kept (12 = 9 + 3 in test copy) | 12 of 12, but merged into step rows | 12 of 12, each its own row |
-| Decision branches kept | all | all |
-| Vague phrases flagged (test copy, 3 phrases) | 0 of 3 (copied silently, not converted to numbers) | 3 of 3 |
-| Step with no owner left as "Not specified" (test 4.8) | Yes | Yes |
-| Owner assigned with no source support | 3 | 0 |
-| Evidence attached to the wrong step | 0 | 5 |
-| Redundant duplicate rows | 0 | 3 |
-| Source ref on each row | No | Yes |
-| Traceability table | No | Yes (omits Section 5 completion evidence, which is not a step) |
-| FLAGS and self-check sections | No | Yes |
+| Precise values kept exactly (17 deadlines, thresholds, percentages) | 10 of 17 (7 altered) | 17 of 17 |
+| Source WARNING lines as their own checklist row (9) | 0 of 9 (merged into step text) | 9 of 9, plus 4 more rows for "must" / "do not" sentences |
+| Evidence the AI suggested, labelled as not from the source | 0 of 13 labelled | 38 of 38 labelled "(proposed)" |
+| Invented steps, owners, numbers | 0 | 0 |
+| Source ref on each row | No | Yes, 58 of 58 |
+| Traceability table | No | Yes, 72 source items mapped, 0 untraced rows |
+| Flags and self-check | No | Yes |
+| Duplicate rows | 0 | 1 (C3-14 repeats the urgent rule in C3-13) |
+| Warning rows with no owner | n/a | 6 raw, 0 after review |
 
-### Findings, prompt v1 (independent run)
-- Kept every control and the right order. My stage 1 claim that v1 loses warnings and reorders steps was **not reproduced**.
-- Unsupported owners: S2 completion-evidence row owned by "AP Clerk"; S3 completion-evidence row owned by "Privacy Officer"; S3 prerequisite 3.1 owned by "Intake Analyst" (source names no owner for 3.1).
-- Vague phrases ("promptly", "significant", "soon after") passed through unflagged.
-- Warnings are embedded in step text, so they cannot be ticked off separately.
-- No source refs, traceability or self-check.
-
-### Findings, prompt v2 (independent run)
-- Evidence attached to the wrong step: S1 and test copy step 4.1 "Approved ticket" (should be the ticket), step 4.4 "Updated asset record" (not a comparison result); S3 step 4.1 "Closed register entry" (should be the register entry). 5 rows in total.
-- Duplicate rows: S2 duplicate check (D2 and W1), S2 PO-raiser rule (D4 and W2), S3 urgent response (D3 repeats S6).
-- Invented "otherwise" branches that say "no further action is specified". Harmless but noisy.
-- Warning rows say "Not specified" for owner, which is strict and correct.
-- Section 5 completion evidence has no checklist row.
-- Used the owner-defined values correctly: 3 calendar days, the urgent definition, the redaction standard, and the C3-02/C3-03 owners as they stood at run time. Both reruns used the interim swapped owners for S3 3.2/3.3. The source was later set back by meaning (section 4), so the S3 rerun files show the older owners for those two prerequisites only. No conclusion depends on this.
-
-### Conclusion
-v1 already preserves controls on these samples. v2's measurable gains are: ambiguity flagging, separate warning rows, source refs, traceability and self-check. v2 also introduces its own small defects (evidence placement, duplicates). Recommended prompt change for next time: "Attach evidence only to the step the source names it for; do not repeat a warning as a decision row."
-
-## 2b. Second independent rerun - Claude Opus 5.5
-Same method, same four sources, two fresh agents explicitly running Claude Opus 5.5. Results: [output/rerun-opus/v1/](output/rerun-opus/v1) and [output/rerun-opus/v2/](output/rerun-opus/v2). Run on 12/29/2026, before the C3-02/C3-03 owners were set back by meaning (section 4).
-
-| Check (4 sources) | Opus v1 | Opus v2 | Default model v1 / v2 (section 2) |
-|---|---|---|---|
-| Missing steps, branches, warnings, prerequisites | 0 | 0 | 0 / 0 |
-| Incorrect ordering | 0 | 0 | 0 / 0 |
-| Source warnings kept (12) | 12, merged into step rows | 12, each its own row | same |
-| Vague phrases flagged (test copy, 3) | 0 of 3 | 3 of 3 | 0 / 3 |
-| Test 4.8 (no owner) left "Not specified" | No - assigned "Technician" | Yes | Yes / Yes |
-| Owner assigned with no source support | 1 (test 4.8) | 0 invented roles; 7 warning rows given the parent step's owner (inferred, against rule 6) | 3 / 0 |
-| Evidence attached to the wrong step | 0 | 0 | 0 / 5 |
-| Redundant duplicate rows | 0 | 4 pairs (S2 4.2 decision/warning, S2 4.5 SoD warning/decision, S3 4.6 urgency decision/warning, S3 4.9 extension decision/warning) | 0 / 3 |
-| Section 5 completion evidence traced | Listed, not traced | Yes | No / No |
-| Non-vague items flagged as AMBIGUOUS (noise) | - | Many (e.g. tool not named, currency, clock start) | - / none |
-| Invented steps, numbers or deadlines | 0 | 0 | 0 / 0 |
-
-### Findings, Opus
-- Both prompts kept every control in the right order, as in section 2. The control-loss claim of stage 1 is again not reproduced.
-- Opus v1 owned test step 4.8 to "Technician" although the source names nobody. This is the kind of silent assumption v2 is designed to stop.
-- Opus v2 flagged all 3 test vague phrases. It also raised many extra flags, some useful (start point of "3 calendar days" in S2 4.5 and of retention in S3 4.12), most noise.
-- Opus v2 independently flagged the C3-02/C3-03 owners as "look swapped - confirm with procedure owner". The owner then reset them by meaning (section 4).
-- Opus v2 treated every "must" sentence as a separate WARNING row, as rule 4 says, which caused the duplicate pairs. Rules 4 and 5 overlap.
-
-### Cross-model conclusion
-- Stable across both models: v1 and v2 keep all controls and order; v2 flags vague wording (3 of 3 both times) and v1 does not (0 of 3 both times).
-- Model-dependent: evidence placement (default model v2 had 5 errors, Opus v2 none), duplicate rows (3 vs 4 pairs) and owner strictness on warnings.
-- Recommended prompt v3 changes (not applied, to keep this validation reproducible):
-  1. "A 'must' sentence that is already a step or decision is not repeated as a WARNING row."
-  2. "Attach evidence only to the step the source names it for."
-  3. "Flag as AMBIGUOUS only vague qualifiers (e.g. promptly, significant, soon, appropriate). List other gaps under a separate GAPS heading."
-
-## 3. Review of the assistant-written final checklists (output/final)
-Compared with the sources after the independent rerun:
-| Finding | Category | Action |
+## 3. What changed between first and final output, and why
+| Defect in first output | Why it matters | Prompt v2 rule that fixed it |
 |---|---|---|
-| C3-01 owner "Intake Analyst" is not in the source (3.1 names no owner) | Unsupported | Corrected to "Not specified" |
-| 9 warning rows had an owner not named in the source (C1-05, C1-07, C1-11, C2-07, C2-11, C3-07, C3-13, C3-15, C3-18) | Unsupported (inferred) | Confirmed by owner 12/29/2026; kept, with a note in each checklist's Flags |
-| Missing, ordering, hallucinated steps or numbers | - | None found |
-| Source items traced | - | 56 of 56 (traceability.md) |
-| Rows with source ref | - | 56 of 56 |
-| Warnings kept | - | 9 of 9 |
-| Evidence marked "(proposed)" | - | 22 rows; accepted by owner 12/29/2026 |
+| 7 values shortened, e.g. "10 calendar days" became "10 days", "up to and including 25,000" became "up to 25,000" | Business vs calendar days and boundary amounts change who acts and when | Rule 5: copy numbers, days and amounts exactly |
+| Urgent definition dropped (S3 4.6) | Data Owner cannot tell when the 3-day rule applies | Rules 3, 5: one row per step and branch, every branch with its exact condition |
+| "Do not process it" dropped (S2 4.2) | A control is lost, only the return action stays | Rule 4: every "do not" / "must" becomes its own WARNING row |
+| All 9 warnings merged into step text | A warning cannot be ticked off or audited separately | Rule 4 |
+| 13 evidence items suggested by the AI, shown as if required | Reviewer cannot tell source requirements from AI suggestions | Rule 7: mark non-source evidence "(proposed)" |
+| No source refs or traceability | Missing items cannot be detected | Rule 9 and outputs C, E |
+| Prompt said "make it short" | Encourages merging and shortening | Rule 3: "Shortness must never remove a control" |
 
-## 4. Owner decisions applied (12/29/2026)
+## 4. First output defect log (genuine prompt v1 run)
+| # | Source | Category | Finding | Source ref | Severity |
+|---|---|---|---|---|---|
+| 4.1 | S2 | Missing | "Do not process it" for a missing invoice field | 4.2 | High |
+| 4.2 | S3 | Missing | Urgent definition: the Requester states a legal or time-critical need | 4.6 | Medium |
+| 4.3 | S2 | Ambiguity introduced | "up to and including 25,000" shortened to "up to 25,000" | 4.6 | Medium |
+| 4.4 | S3 | Ambiguity introduced | "30 calendar day" clock shown as "30-day" | 4.1 | Medium |
+| 4.5 | S3 | Ambiguity introduced | "14 calendar days" shown as "14 days" | 4.3 | Medium |
+| 4.6 | S3 | Ambiguity introduced | "10 calendar days" shown as "10 days" | 4.5 | Medium |
+| 4.7 | S3 | Ambiguity introduced | "3 calendar days" (urgent) shown as "3 days" | 4.6 | Medium |
+| 4.8 | S3 | Ambiguity introduced | "30 further calendar days" shown as "30 days"; "30 calendar days" condition shortened | 4.9 | Medium |
+| 4.9 | S1-S3 | Control merged | All 9 warnings embedded in step rows | all -W | Medium |
+| 4.10 | S1-S3 | Unsupported (unlabelled) | 13 evidence items not named in the source, e.g. "Serial match", "Wipe run", "Scope decision" | various | Low |
+
+Ordering errors: none. Invented steps or owners: none.
+
+## 5. Final output review (prompt v2)
+| Finding in raw v2 output | Category | Action |
+|---|---|---|
+| 6 warning rows with owner "Not specified" (C1-05, C2-13, C3-07, C3-15, C3-17, C3-20) | Missing owner (correct per rule 6) | Owner confirmed the rule "warning owned by its step's role"; applied in section F of each checklist. 6 rows changed |
+| C3-01 owner "Not specified" | Missing owner (source names none) | Left as is; no owner decision given |
+| C3-14 repeats the urgent rule already in C3-13 | Duplicate | Left as produced; harmless. Fix proposed for prompt v3 |
+| 21 AMBIGUOUS flags, mostly gaps rather than vague words (e.g. tool not named, retention start point) | Flag noise | Left as produced. Useful questions for the procedure owner; proposed v3 split into AMBIGUOUS and GAPS |
+| 38 "(proposed)" evidence entries | AI suggestion, labelled | Covered by the owner's acceptance of "(proposed)" evidence on 12/29/2026. The entries differ from the earlier draft's 22; the owner may reject any |
+| Missing, ordering, altered values, invented content | - | None found |
+
+Final counts: 58 checklist rows (16 + 17 + 25), 13 WARNING rows, 10 DECISION rows, 72 source items traced, 0 rows without a source ref.
+
+## 6. Unsupported AI assumptions (hallucinations)
+| Run | Assumption | Handling |
+|---|---|---|
+| First output | 13 evidence items presented as requirements | Fixed by rule 7 in prompt v2 |
+| First output | Shortened values (section 4) | Fixed by rule 5 |
+| Final output | None invented. 38 suggestions are labelled "(proposed)" | Accepted by owner |
+| Robustness reruns (section 7) | Default model v1: 3 owners with no source support. Opus v1: test step 4.8 given to "Technician" | Shows why v2 rule 6 is needed; v2 had none in both reruns |
+| Earlier hand-written draft (replaced) | The first draft of this project used a hand-written "first output" with invented defects. It was replaced by the genuine run in section 2 and is not used as evidence | Removed |
+
+## 7. Robustness reruns (two more independent runs of both prompts)
+Run on samples 01-03 plus test copy [04](sample-input/04-laptop-return-ambiguity-test.md), before the final C3-02/C3-03 owner choice (only those two prerequisite owners differ).
+
+| Check (4 sources) | Default v1 | Default v2 | Opus v1 | Opus v2 |
+|---|---|---|---|---|
+| Missing steps or controls, wrong order | 0 | 0 | 0 | 0 |
+| Warnings as their own rows | merged | yes | merged | yes |
+| Vague phrases flagged (test copy, 3) | 0 | 3 | 0 | 3 |
+| Owner with no source support | 3 | 0 | 1 | 0 |
+| Evidence attached to the wrong step | 0 | 5 | 0 | 0 |
+| Duplicate rows | 0 | 3 | 0 | 4 pairs |
+| Invented steps or numbers | 0 | 0 | 0 | 0 |
+
+Across all three v2 runs: no missing controls, no altered values, vague words flagged every time. Varies by run: evidence placement and duplicates.
+
+## 8. Ambiguity retest
+The final samples have no undefined vague words, because the owner defined them. Test copy 04 adds "promptly", "significant" and "soon after", and leaves one step with no owner. Prompt v2 flagged 3 of 3 in both reruns and invented no values. Prompt v1 flagged 0 of 3 in both.
+
+## 9. Owner decisions applied (12/29/2026)
 - S2 4.5: approval within 3 calendar days (replaced "promptly").
-- S3 4.6: urgent = Requester states a legal or time-critical need; response within 3 calendar days.
+- S3 4.6: urgent = Requester states a legal or time-critical need; respond within 3 calendar days.
 - S3 4.7: redact names, IDs and contact details of other individuals.
-- Owners: C2-01 Procurement Officer; C3-02 Privacy Case Registrar; C3-03 Data Owner; C3-22 Privacy Officer. C3-02/C3-03 were swapped once on request, then set back by meaning (owner's final choice, 12/29/2026) after the Opus run flagged the swapped version.
-- 9 inferred warning owners confirmed by the owner.
-- All 22 "(proposed)" evidence entries accepted.
+- Owners: S2 3.1 Procurement Officer; S3 3.2 Privacy Case Registrar; S3 3.3 Data Owner; S3 4.12 Privacy Officer. Warnings with no named role are owned by their step's role.
+- "(proposed)" evidence accepted.
 
-## 5. Ambiguity retest
-The samples no longer contain undefined phrases, so a test copy (sample 04) was created. Prompt v2 flagged all 3 phrases with both models and invented no values. Prompt v1 flagged none with either model. For step 4.8, which names no owner, v2 kept "Not specified" with both models. Opus v1 assigned "Technician" instead. The test copy has no checklist in output/final. Its v2 results are in [output/rerun/v2/](output/rerun/v2/04-laptop-return-ambiguity-test-v2.md) and [output/rerun-opus/v2/](output/rerun-opus/v2/04-laptop-return-ambiguity-test-v2.md).
-
-## 6. Stage 1 illustrative first run (not measured)
-For reference, the stage 1 v1 files in [output/v1/](output/v1) were hand-built examples of typical first-run failures: dropped warnings, a wrong order, invented numbers and owners, and an invented regulator-notification step. Do not cite their counts as evidence about the prompts.
-
-## 7. Open items
-None blocking. Optional follow-ups:
-1. Create prompt v3 with the three changes in section 2b and rerun.
-2. Try the prompts in an assistant from a different vendor.
+## 10. Open items
+None blocking. Optional:
+1. Prompt v3: do not repeat a "must" sentence already covered by a decision row; attach evidence only to the step that names it; flag only vague qualifiers as AMBIGUOUS and list other gaps under GAPS.
+2. Try the prompts in an assistant from another vendor.

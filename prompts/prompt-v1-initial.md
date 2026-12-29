@@ -13,9 +13,11 @@ PROCEDURE:
 ```
 
 ## Known weaknesses
-Independent rerun (see validation.md): v1 keeps controls on the samples but
-- does not flag vague wording (0 of 3 in the test copy)
+Measured on genuine runs (see validation.md sections 2-4). v1 keeps steps in order but
+- shortens precise values (7 of 17 changed, e.g. "calendar" dropped)
+- drops some rules (2 items)
 - merges warnings into step rows
+- shows AI-suggested evidence as if required (13 items)
+- does not flag vague wording (0 of 3 in the test copy)
 - has no source refs, traceability or self-check
-- assigned owners the source does not name (3 rows)
-The "keep it short" wording and the missing no-invention rule are the likely causes.
+The "keep it short" wording and the missing exact-copy and no-invention rules are the likely causes.

@@ -1,4 +1,4 @@
-# Local Procedure Checklist Assistant
+﻿# Local Procedure Checklist Assistant
 
 Turn a business procedure (SOP) into an actionable checklist with an AI assistant, without losing mandatory controls, warnings or decision points. Everything runs from this folder. No code, database, cloud or paid service.
 
@@ -13,8 +13,9 @@ Turn a business procedure (SOP) into an actionable checklist with an AI assistan
 |---|---|
 | `sample-input/` | Three synthetic procedures (simple, medium, complex) plus `04-...ambiguity-test.md` for retesting vague wording |
 | `prompts/` | `prompt-v1-initial.md`, `prompt-v2-refined.md`, `prompt-compare-validate.md` |
-| `output/v1/` | Illustrative first-run checklists (hand-built, not a measurement) |
-| `output/rerun/` | Independent reruns of prompts v1 and v2 on all four sources (default model) |
+| `output/v1/` | First output: prompt v1 run on samples 01-03 |
+| `output/final/prompt-v2-raw/` | Final prompt output before human review |
+| `output/rerun/` | Robustness reruns of prompts v1 and v2 on all four sources (default model) |
 | `output/rerun-opus/` | Same reruns with Claude Opus 5.5 |
 | `output/final/` | Final checklists, `traceability.md`, `all-checklists.csv` |
 | `spec.md`, `plan.md`, `tasks.md` | Requirements, approach, work status |
@@ -38,4 +39,7 @@ Turn a business procedure (SOP) into an actionable checklist with an AI assistan
 - **Source ref:** the step number in the source. Use [traceability.md](output/final/traceability.md) to confirm nothing was skipped.
 
 ## Results summary
-An independent rerun of both prompts (see [validation.md](validation.md)) found that prompt v1 already keeps every control on these samples, but it does not flag vague wording, merges warnings into step rows, and gives no source refs or traceability. Prompt v2 adds separate warning rows, flags vague phrases (3 of 3 in the test copy), and gives source refs, a traceability table and a self-check. v2 also introduced small flaws, such as evidence attached to the wrong step and a few duplicate rows. The files in `output/v1/` are an illustrative worst case, not a measurement. A second rerun with Claude Opus 5.5 gave the same core result: all controls kept and vague phrases flagged by v2 only. The two models differed on evidence placement and duplicate rows (see validation.md section 2b).
+Measured on genuine runs of both prompts (details in [validation.md](validation.md)):
+- **First output (prompt v1):** kept the steps in order and invented nothing, but changed 7 of 17 deadlines and thresholds (e.g. "10 calendar days" became "10 days"), dropped 2 rules, merged all 9 warnings into steps, and showed 13 AI-suggested evidence items as if required.
+- **Final output (prompt v2):** kept 17 of 17 values exactly, all 9 warnings as their own rows, every AI suggestion labelled "(proposed)", 58 rows with source refs and 72 source items traced. One duplicate row remains.
+- **Robustness:** two more reruns, including one on Claude Opus 5.5, gave the same core result; prompt v2 flagged 3 of 3 vague phrases in the test copy every time.

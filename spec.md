@@ -1,4 +1,4 @@
-# spec.md
+﻿# spec.md
 
 Status: DRAFT for human approval.
 
@@ -41,16 +41,16 @@ Out: cloud deployment, database, external API, paid tools, real or sensitive dat
 |---|---|---|---|
 | AC1 | Source procedures in `sample-input/` | 3 or more | 3 |
 | AC2 | Checklist per procedure with the four required columns | 3 of 3 | 3 of 3 |
-| AC3 | Source warnings present as checklist rows | 100% | 9 of 9 (final); 12 of 12 each its own row (independent v2 rerun) |
+| AC3 | Source warnings present as checklist rows | 100% | 9 of 9 |
 | AC4 | Decision branches present | 100% | all |
-| AC5 | Source items traced to a checklist row | 100% | 56 of 56 |
+| AC5 | Source items traced to a checklist row | 100% | 72 of 72 source items; 58 of 58 rows traced |
 | AC6 | Checklist rows without a source ref | 0 | 0 |
 | AC7 | Ordering errors in final output | 0 | 0 |
-| AC8 | Unsupported assumptions in final output | 0 (proposed evidence excluded, shown as "(proposed)") | 0 after correction; 9 inferred warning owners confirmed by owner |
+| AC8 | Unsupported assumptions in final output | 0 (proposed evidence excluded, shown as "(proposed)") | 0 (38 suggestions labelled "(proposed)"; 6 warning owners set by the owner-confirmed rule) |
 | AC9 | Ambiguous source phrases flagged | 100% | 3 of 3 (test copy 04, prompt v2, both models) |
 | AC10 | Validation report covers missing, ordering, ambiguity, hallucination | all four | yes |
-| AC11 | First-to-final change recorded with reasons | yes | validation.md sections 2-5 |
-| AC12 | Human reviewer sign-off | recorded | Aanchal Mehta, 12/29/2026 11:34 AM; re-confirmed after rerun |
+| AC11 | First-to-final change recorded with reasons | yes | validation.md sections 2-4 |
+| AC12 | Human reviewer sign-off | recorded | Aanchal Mehta, 12/29/2026 11:34 AM; re-confirmed after rerun (validation rebuilt from genuine runs afterwards) |
 
 ## 6. Assumptions
 - The user has an approved local or enterprise AI assistant that accepts pasted text.
