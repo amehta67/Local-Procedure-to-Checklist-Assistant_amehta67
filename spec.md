@@ -1,4 +1,4 @@
-﻿# spec.md
+# spec.md
 
 Status: DRAFT for human approval.
 
@@ -14,7 +14,7 @@ Out: cloud deployment, database, external API, paid tools, real or sensitive dat
 |---|---|
 | R1 | The repository runs from one local folder. No install, code or account is needed beyond an approved AI assistant. |
 | R2 | At least three synthetic sources of different complexity are in `sample-input/`. |
-| R3 | An initial and a refined prompt are in `prompts/`. |
+| R3 | An initial and refined prompts are in `prompts/` (v1, v2, final v3) plus a compare prompt. |
 | R4 | The prompt extracts roles, prerequisites, ordered steps, decisions, warnings and completion evidence. |
 | R5 | Each checklist row has owner, action, required evidence and completion status. |
 | R6 | A traceability table maps every source step, decision, warning and prerequisite to checklist rows. |
@@ -43,14 +43,14 @@ Out: cloud deployment, database, external API, paid tools, real or sensitive dat
 | AC2 | Checklist per procedure with the four required columns | 3 of 3 | 3 of 3 |
 | AC3 | Source warnings present as checklist rows | 100% | 9 of 9 |
 | AC4 | Decision branches present | 100% | all |
-| AC5 | Source items traced to a checklist row | 100% | 72 of 72 source items; 58 of 58 rows traced |
+| AC5 | Source items traced to a checklist row | 100% | 72 of 72 source items; 57 of 57 rows traced |
 | AC6 | Checklist rows without a source ref | 0 | 0 |
 | AC7 | Ordering errors in final output | 0 | 0 |
-| AC8 | Unsupported assumptions in final output | 0 (proposed evidence excluded, shown as "(proposed)") | 0 (38 suggestions labelled "(proposed)"; 6 warning owners set by the owner-confirmed rule) |
-| AC9 | Ambiguous source phrases flagged | 100% | 3 of 3 (test copy 04, prompt v2, both models) |
+| AC8 | Unsupported assumptions in final output | 0 (proposed evidence excluded, shown as "(proposed)") | 0 (40 suggestions labelled "(proposed)"; owner decisions recorded in the sources) |
+| AC9 | Ambiguous source phrases flagged | 100% | 3 of 3 (test copy 04; prompt v2 with both models and prompt v3) |
 | AC10 | Validation report covers missing, ordering, ambiguity, hallucination | all four | yes |
-| AC11 | First-to-final change recorded with reasons | yes | validation.md sections 2-4 |
-| AC12 | Human reviewer sign-off | recorded | Aanchal Mehta, 12/29/2026 11:34 AM; re-confirmed after rerun (validation rebuilt from genuine runs afterwards) |
+| AC11 | First-to-final change recorded with reasons | yes | validation.md sections 2-4 (v1 -> v2 -> v3) |
+| AC12 | Human reviewer sign-off | recorded | Aanchal Mehta, 12/29/2026 11:34 AM; validation extended afterwards with prompt v3 (re-read requested) |
 
 ## 6. Assumptions
 - The user has an approved local or enterprise AI assistant that accepts pasted text.

@@ -1,5 +1,7 @@
 # Prompt v2 (Refined)
 
+> Superseded by [prompt-v3-final.md](prompt-v3-final.md). Kept as the second iteration; its test results are in `output/v2/` and `validation.md`.
+
 Paste this into your AI assistant, then paste or attach one file from `sample-input/`.
 
 ```
