@@ -1,0 +1,5 @@
+﻿# Secrets and local machine files
+.env
+.env.*
+*.vsix
+.vscode/
